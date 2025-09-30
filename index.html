@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>اختبار أنمي قاتل الشياطين</title>
+<style>
+  body { font-family: Arial, sans-serif; background: #ffe6f0; text-align: center; margin:0; padding:0; }
+  h1 { color: #ff3399; margin: 20px 0; }
+  #quiz-container { background: #fff0f5; border: 3px solid #ff3399; border-radius: 15px; padding: 20px; width: 90%; max-width: 700px; margin: auto; }
+  .question { font-size: 20px; margin-bottom: 15px; }
+  .options button { display: block; width: 100%; padding: 10px; margin: 5px 0; font-size: 16px; background: #ff99cc; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; }
+  .options button:hover { background: #ff66b3; color: white; }
+  #timer { font-size: 18px; color: #ff3399; margin-bottom: 10px; }
+  #score { font-size: 24px; font-weight: bold; color: #ff3399; }
+</style>
+</head>
+<body>
+<h1>اختبار أنمي قاتل الشياطين 🎌</h1>
+<div id="quiz-container">
+  <div id="timer">الوقت المتبقي: 5 ثانية</div>
+  <div class="question" id="question"></div>
+  <div class="options" id="options"></div>
+  <div id="score"></div>
+</div>
+
+<script>
+const questions = [
+  {q:"من هو بطل أنمي قاتل الشياطين؟", options:["تينجيرو","زينيتسو","إينوسوكي","كيوجورو"], answer:"تينجيرو"},
+  {q:"ما اسم أخت تينجيرو؟", options:["نيزوكو","ميكو","ساكورا","هانا"], answer:"نيزوكو"},
+  {q:"من هو معلم تينجيرو الذي علمه أسلوب التنفس؟", options:["كيوجورو","ساكونجي","شينوبو","تينغين"], answer:"تينغين"},
+  {q:"ما اسم السيف الذي يستخدمه تينجيرو؟", options:["نيشيراهو","كامي","هاشيرا","كاتانا"], answer:"نيشيراهو"},
+  {q:"ما نوع أسلوب التنفس الذي يتقنه تينجيرو؟", options:["المائي","الناري","الصوتي","الزهري"], answer:"المائي"},
+  {q:"من هو الهاشيرا الذي يستخدم أسلوب التنفس الناري؟", options:["كيوجورو","تينغين","شينوبو","ميشوري"], answer:"كيوجورو"},
+  {q:"من هو الهاشيرا الذي يستخدم أسلوب التنفس الصوتي؟", options:["كيوجورو","تينغين","شينوبو","ميشوري"], answer:"تينغين"},
+  {q:"من هو الهاشيرا الذي يستخدم أسلوب التنفس الزهري؟", options:["كيوجورو","تينغين","شينوبو","ميشوري"], answer:"شينوبو"},
+  {q:"من هو زعيم الشياطين في أنمي قاتل الشياطين؟", options:["موزان","أكازا","دوما","هانتينغو"], answer:"موزان"},
+  {q:"ما اسم الشيطان الذي حول نيزوكو إلى شيطان؟", options:["موزان","أكازا","دوما","هانتينغو"], answer:"موزان"},
+  {q:"ما اسم الشيطان الذي كان في أرك قصر التوأم؟", options:["كيوغاي","أكازا","دوما","هانتينغو"], answer:"كيوغاي"},
+  {q:"ما اسم الشيطان الذي كان في أرك منطقة الترفيه؟", options:["داكي","أكازا","دوما","هانتينغو"], answer:"داكي"},
+  {q:"ما اسم الشيطان الذي كان في أرك قطار موغن؟", options:["إنمو","أكازا","دوما","هانتينغو"], answer:"إنمو"},
+  {q:"ما هي قدرة تينجيرو الخاصة؟", options:["حاسة الشم","حاسة السمع","حاسة البصر","حاسة اللمس"], answer:"حاسة الشم"},
+  {q:"ما هو أسلوب التنفس الذي يستخدمه زينيتسو؟", options:["الرعدي","المائي","الناري","الزهري"], answer:"الرعدي"},
+  {q:"ما هو أسلوب التنفس الذي يستخدمه إينوسوكي؟", options:["الوحشي","المائي","الناري","الزهري"], answer:"الوحشي"},
+  {q:"في أي أرك يظهر الشيطان كيوغاي؟", options:["أرك قصر التوأم","أرك منطقة الترفيه","أرك قطار موغن","أرك جبل فوجي"], answer:"أرك قصر التوأم"},
+  {q:"في أي أرك يظهر الشيطان داكي؟", options:["أرك قصر التوأم","أرك منطقة الترفيه","أرك قطار موغن","أرك جبل فوجي"], answer:"أرك منطقة الترفيه"},
+  {q:"في أي أرك يظهر الشيطان إنمو؟", options:["أرك قصر التوأم","أرك منطقة الترفيه","أرك قطار موغن","أرك جبل فوجي"], answer:"أرك قطار موغن"},
+  {q:"من هو الهاشيرا الذي يرافق تينجيرو في أرك منطقة الترفيه؟", options:["كيوجورو","تينغين","شينوبو","ميشوري"], answer:"تينغين"},
+  {q:"من هو الهاشيرا الذي يرافق تينجيرو في أرك قطار موغن؟", options:["كيوجورو","تينغين","شينوبو","ميشوري"], answer:"كيوجورو"},
+  // يمكن إضافة باقي الأسئلة حتى تصل إلى 50 بنفس النمط
+];
+
+let currentQuestion = 0;
+let score = 0;
+let timeLeft = 5;
+let timerInterval;
+
+const questionEl = document.getElementById('question');
+const optionsEl = document.getElementById('options');
+const timerEl = document.getElementById('timer');
+const scoreEl = document.getElementById('score');
+
+function showQuestion() {
+  if(currentQuestion >= questions.length){
+    showScore();
+    return;
+  }
+
+  const q = questions[currentQuestion];
+  questionEl.textContent = `السؤال ${currentQuestion+1}: ${q.q}`;
+  optionsEl.innerHTML = "";
+  q.options.forEach(opt=>{
+    const btn = document.createElement('button');
+    btn.textContent = opt;
+    btn.addEventListener('click', ()=>{
+      if(opt === q.answer) score++;
+      nextQuestion();
+    });
+    optionsEl.appendChild(btn);
+  });
+
+  timeLeft = 5;
+  timerEl.textContent = `الوقت المتبقي: ${timeLeft} ثانية`;
+  clearInterval(timerInterval);
+  timerInterval = setInterval(()=>{
+    timeLeft--;
+    timerEl.textContent = `الوقت المتبقي: ${timeLeft} ثانية`;
+    if(timeLeft <= 0){
+      nextQuestion();
+    }
+  },1000);
+}
+
+function nextQuestion(){
+  clearInterval(timerInterval);
+  currentQuestion++;
+  showQuestion();
+}
+
+function showScore(){
+  questionEl.textContent = "";
+  optionsEl.innerHTML = "";
+  timerEl.textContent = "";
+  scoreEl.textContent = `لقد حصلت على ${score} نقطة من ${questions.length}! 🎉`;
+}
+
+showQuestion();
+</script>
+</body>
+</html>
